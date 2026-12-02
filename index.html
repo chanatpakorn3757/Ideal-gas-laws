@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="abyssal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SEIKO // CHEM — Ideal Gas Laws &amp; Mole Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Crect x='24' y='20' width='52' height='60' rx='8' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Ccircle cx='42' cy='45' r='5' fill='%2338bdf8'/%3E%3Ccircle cx='60' cy='58' r='5' fill='%234ade80'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="global-header">
+    <div class="brand-group">
+      <a class="btn" href="https://chanatpakorn3757.github.io/Seiko-science/" title="กลับหน้า SEIKO // SCIENCE">◀ SCIENCE</a>
+      <div class="brand">
+        <h1>SEIKO // GAS LAB <span class="ijso-pill">IJSO EDITION</span></h1>
+      </div>
+    </div>
+
+    <div class="global-controls">
+      <button class="btn" id="themeBtn" title="เปลี่ยนธีมสี">
+        <span class="theme-swatch"></span>
+        <span id="themeLabel">ABYSSAL</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="view-container">
+    <!-- LAW & TOPIC SELECTOR TABS (8 MODULES) -->
+    <div class="method-tabs" id="lawTabs">
+      <button class="m-tab active" data-law="mole">0. โมลและปริมาณสาร (n)</button>
+      <button class="m-tab" data-law="boyle">1. กฎของบอยล์ (P-V)</button>
+      <button class="m-tab" data-law="charles">2. กฎของชาร์ล (V-T)</button>
+      <button class="m-tab" data-law="gaylussac">3. กฎเกย์-ลูสแซก (P-T)</button>
+      <button class="m-tab" data-law="combined">4. กฎรวมแก๊ส</button>
+      <button class="m-tab" data-law="avogadro">5. กฎอาโวกาโดร (V-n)</button>
+      <button class="m-tab" data-law="ideal">6. แก๊สสมบูรณ์แบบ (PV=nRT)</button>
+      <button class="m-tab" data-law="dalton">7. ความดันย่อยดอลตัน</button>
+    </div>
+
+    <!-- MAIN LAB STAGE -->
+    <div class="lab-layout">
+      <!-- LEFT: PARTICLE CHAMBER & INTERACTIVE CONTROLS -->
+      <div class="canvas-panel">
+        <div class="canvas-top-bar">
+          <span class="apparatus-tag" id="chamberTag">PARTICLE CHAMBER • STP (0°C, 1 atm)</span>
+          <span class="status-badge" id="liveReadoutBadge">P = 1.00 atm | V = 22.4 L | T = 273 K</span>
+        </div>
+
+        <canvas id="gasCanvas" width="480" height="360"></canvas>
+
+        <!-- DYNAMIC SLIDERS & GAS SELECTORS -->
+        <div class="controls-grid" id="dynamicControls"></div>
+
+        <!-- LIVE CALCULATION RESULT BAR -->
+        <div class="live-calc-box" id="liveCalcOutput"></div>
+      </div>
+
+      <!-- RIGHT: IJSO EXPLANATION & FORMULAS -->
+      <div class="inspector-panel">
+        <div class="info-card">
+          <div class="card-kicker" id="lawKicker">พื้นฐานการคำนวณปริมาณสารสัมพันธ์ของแก๊ส</div>
+          <h2 id="lawTitle">การคำนวณหาโมล (n) และมวลโมเลกุล (MW)</h2>
+
+          <div class="detail-box">
+            <label>หลักการและคำอธิบายเข้าใจง่าย (Concept &amp; Key Terms)</label>
+            <p id="lawExplanation"></p>
+          </div>
+
+          <div class="formula-box">
+            <label>สูตรสากล &amp; คำแปลสูตรภาษาไทย (Formulas)</label>
+            <div class="formula-std" id="formulaStandard"></div>
+            <div class="formula-th" id="formulaThai"></div>
+          </div>
+
+          <div class="detail-box">
+            <label>หน่วยมาตรฐานที่ต้องระวังในข้อสอบ IJSO (Unit Conversions)</label>
+            <div class="units-grid" id="unitsGrid"></div>
+          </div>
+
+          <div class="keypoint-banner" id="lawTipBanner"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
